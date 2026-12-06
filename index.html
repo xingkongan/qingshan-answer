@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4eee0">
+<meta name="description" content="《青山答卷》——一座山与一村人的五年。五次有代价的生态取舍，一份写给青山的答卷。">
+<title>青山答卷 · 一座山与一村人的五年</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23f4eee0'/%3E%3Cpath d='M32 10c13 9 17 22 0 44-17-22-13-35 0-44z' fill='%233f6b55'/%3E%3C/svg%3E">
+<!-- build __BUILD_TIME__ -->
+<style>
+/* ============ tokens ============ */
+:root{
+  --paper:#f5efe2;
+  --paper-2:#efe6d4;
+  --paper-3:#e7dbc5;
+  --paper-bright:#fbf7ec;
+  --ink:#20302a;
+  --ink-2:#3f5148;
+  --muted:#5b665e;
+  --faint:#7b857c;
+  --moss:#3f6b55;
+  --moss-deep:#2d5140;
+  --moss-soft:#6f907c;
+  --river:#3f646f;
+  --clay:#a34a35;
+  --clay-deep:#863a28;
+  --amber:#8f5d24;
+  --gold:#8a6a35;
+  --line:rgba(32,48,42,.15);
+  --line-strong:rgba(32,48,42,.30);
+  --shadow:0 24px 60px rgba(32,48,42,.10);
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --ease:cubic-bezier(.2,.72,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-width:280px;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 680px at 76% -12%, #fcf8ee 0%, rgba(252,248,238,0) 62%),
+    radial-gradient(900px 620px at 4% 106%, #e4ecdf 0%, rgba(228,236,223,0) 58%),
+    var(--paper);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  transition:background .6s var(--ease);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  opacity:.16;
+  background-image:radial-gradient(rgba(32,48,42,.10) .45px, transparent .55px);
+  background-size:5px 5px;
+  mix-blend-mode:multiply;
+}
+body.modal-open{overflow:hidden}
+body.is-storm{
+  background:
+    radial-gradient(1000px 600px at 72% -8%, #e7e7dd 0%, rgba(231,231,221,0) 60%),
+    radial-gradient(900px 620px at 8% 108%, #d9e0dc 0%, rgba(217,224,220,0) 58%),
+    #ebe9df;
+}
+h1,h2,h3,p,blockquote,figure{margin:0}
+button{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+::selection{background:rgba(63,107,85,.22)}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+[hidden]{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nowrap{white-space:nowrap}
+
+/* ============ landscape ============ */
+.landscape{
+  position:fixed; left:0; right:0; bottom:0;
+  width:100%; height:58vh; min-height:320px;
+  z-index:0; pointer-events:none;
+  opacity:.62;
+  transition:filter .7s var(--ease), opacity .7s var(--ease);
+}
+.landscape .m-back{fill:#dde8d8;opacity:.62}
+.landscape .m-mid{fill:#cfddc9;opacity:.68}
+.landscape .m-front{fill:#bfd0b9;opacity:.56}
+.landscape .sun{fill:#e5c49a;opacity:.38}
+.landscape .river{fill:none;stroke:#8fb0ab;stroke-width:2.4;opacity:.48}
+.landscape .bird{fill:none;stroke:#81978b;stroke-width:1.6;opacity:.35;stroke-linecap:round}
+body.is-storm .landscape{filter:saturate(.55) brightness(.82) hue-rotate(-8deg);opacity:.45}
+body[data-screen="ending"] .landscape{opacity:.5}
+
+/* ============ topbar ============ */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:rgba(245,239,226,.84);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.topbar-inner{
+  max-width:1100px; margin:0 auto;
+  padding:13px 28px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.brand{
+  display:flex; align-items:center; gap:11px;
+  background:none; border:0; padding:0; cursor:pointer; text-align:left;
+}
+.brand-mark{
+  width:30px; height:30px; flex:0 0 30px;
+  display:grid; place-items:center;
+  background:var(--clay); color:var(--paper-bright);
+  font-family:var(--serif); font-size:19px; line-height:1;
+  transform:rotate(-2deg);
+  box-shadow:0 0 0 1px rgba(134,58,40,.25);
+}
+.brand-copy{display:flex;flex-direction:column;line-height:1.18}
+.brand-copy strong{font-family:var(--serif);font-size:17px;letter-spacing:.12em;font-weight:600}
+.brand-copy small{font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.year-pill{
+  font-size:11.5px; letter-spacing:.08em; color:var(--moss-deep);
+  border:1px solid var(--line-strong); padding:4px 9px;
+  background:rgba(251,247,236,.55); white-space:nowrap;
+}
+.ghost{
+  border:1px solid transparent; background:transparent;
+  padding:5px 8px; font-size:12.5px; color:var(--ink-2);
+  cursor:pointer; transition:border-color .2s,color .2s,background .2s;
+}
+.ghost:hover{border-color:var(--line-strong);color:var(--ink);background:rgba(251,247,236,.6)}
+.ghost:active{transform:translateY(1px)}
+
+/* ============ shell / view ============ */
+.view{
+  position:relative; z-index:1;
+  flex:1 0 auto;
+  width:100%;
+  max-width:1100px; margin:0 auto;
+  padding:38px 28px 96px;
+  outline:none;
+}
+.view-enter .screen{animation:viewEnter .5s var(--ease) both}
+@keyframes viewEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.screen{width:100%}
+.eyebrow{
+  font-size:11px; letter-spacing:.22em; color:var(--muted);
+  text-transform:none; display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+}
+.eyebrow .slash{color:var(--faint);letter-spacing:0}
+.rule{width:34px;height:1px;background:var(--line-strong);display:inline-block}
+.footer{
+  position:relative; z-index:1;
+  width:100%;
+  max-width:1100px; margin:0 auto;
+  padding:0 28px 26px;
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  color:var(--faint); font-size:10.5px; letter-spacing:.06em;
+}
+.footer span{display:inline-block}
+
+/* ============ buttons ============ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  border:1px solid var(--line-strong); background:rgba(251,247,236,.62);
+  color:var(--ink); padding:12px 20px; min-height:44px;
+  font-size:14px; letter-spacing:.04em; cursor:pointer;
+  transition:transform .2s var(--ease),background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+.btn:hover{background:var(--paper-bright);border-color:var(--moss);transform:translateY(-1px);box-shadow:0 8px 22px rgba(32,48,42,.08)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:var(--moss);border-color:var(--moss);color:var(--paper-bright)}
+.btn.primary:hover{background:var(--moss-deep);border-color:var(--moss-deep)}
+.btn.text{border-color:transparent;background:transparent;padding-left:4px;padding-right:4px;color:var(--muted);min-height:36px}
+.btn.text:hover{color:var(--ink);box-shadow:none;transform:none;background:transparent}
+.btn .arrow{font-family:var(--serif);font-size:17px;line-height:1;transition:transform .2s}
+.btn:hover .arrow{transform:translateX(3px)}
+
+/* ============ title ============ */
+.title-screen{min-height:calc(100vh - 250px);display:flex;align-items:center}
+.title-grid{
+  width:100%;
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);
+  gap:66px; align-items:center;
+}
+.title-main{max-width:660px}
+.title-main h1{
+  font-family:var(--serif); font-weight:600;
+  font-size:clamp(58px,8.2vw,94px);
+  line-height:1.02; letter-spacing:.06em;
+  margin:16px 0 12px;
+  display:flex; align-items:baseline; flex-wrap:wrap;
+}
+.title-main h1 .h1-moss{color:var(--moss)}
+.title-main h1::before{
+  content:""; display:inline-block; width:6px; height:.74em;
+  background:var(--clay); margin-right:18px; transform:translateY(.045em);
+}
+.subtitle{
+  font-family:var(--serif); font-size:clamp(17px,2vw,21px);
+  letter-spacing:.20em; color:var(--ink-2);
+  padding-left:24px;
+}
+.title-lede{
+  margin-top:26px; max-width:620px;
+  font-family:var(--serif); font-size:clamp(17px,1.8vw,20px);
+  line-height:1.85; color:var(--ink-2);
+  text-wrap:balance;
+}
+.title-meta{
+  display:flex; gap:0; flex-wrap:wrap; align-items:center;
+  margin-top:24px; color:var(--muted); font-size:11.5px; letter-spacing:.10em;
+}
+.title-meta span{padding:0 13px;border-left:1px solid var(--line)}
+.title-meta span:first-child{padding-left:0;border-left:0}
+.title-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.fineprint{margin-top:22px;color:var(--faint);font-size:10.5px;letter-spacing:.06em}
+.dossier{
+  position:relative;
+  background:linear-gradient(155deg,rgba(251,247,236,.92),rgba(237,226,207,.88));
+  border:1px solid var(--line-strong);
+  padding:22px 22px 18px;
+  box-shadow:var(--shadow);
+  transform:rotate(.35deg);
+}
+.dossier::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--clay);opacity:.82}
+.dossier-head{
+  display:flex;justify-content:space-between;gap:12px;
+  font-size:9.5px;letter-spacing:.16em;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--line);
+}
+.dossier-body{display:flex;gap:20px;align-items:flex-start;padding:22px 2px 18px}
+.vertical-title{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--serif);font-size:46px;line-height:1.05;letter-spacing:.14em;
+  color:var(--moss);font-weight:600;flex:0 0 auto;
+}
+.dossier-lines{display:flex;flex-direction:column;gap:11px;padding-top:3px}
+.dossier-lines p{font-size:12px;line-height:1.6;color:var(--ink-2)}
+.dossier-lines span{display:block;font-size:9.5px;letter-spacing:.18em;color:var(--faint);margin-bottom:1px}
+.seal-small{
+  position:absolute;right:20px;bottom:44px;
+  width:44px;height:44px;border:1.5px solid var(--clay);color:var(--clay);
+  display:grid;place-items:center;font-family:var(--serif);font-size:15px;
+  letter-spacing:.12em;writing-mode:vertical-rl;text-orientation:upright;
+  transform:rotate(-5deg);opacity:.9;
+}
+.dossier-foot{border-top:1px solid var(--line);padding-top:10px;font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-align:right}
+
+/* ============ opening ============ */
+.opening-screen{min-height:calc(100vh - 240px);display:flex;align-items:center;justify-content:center}
+.opening-card{
+  width:100%;max-width:760px;margin:0 auto;
+  padding:26px 0 20px;
+  position:relative;
+}
+.opening-card::before{
+  content:"";position:absolute;left:0;top:0;width:54px;height:2px;background:var(--clay);opacity:.8;
+}
+.opening-lines{margin:24px 0 8px}
+.opening-line{
+  font-family:var(--serif);font-size:clamp(23px,2.65vw,34px);
+  line-height:1.66;letter-spacing:.015em;color:var(--ink);
+  animation:lineRise .7s var(--ease) both;
+  animation-delay:calc(var(--i) * 110ms);
+}
+@keyframes lineRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.opening-card blockquote{
+  margin:24px 0 4px;padding:2px 0 2px 18px;border-left:2px solid var(--clay);
+  font-family:var(--serif);font-size:clamp(17px,2vw,21px);line-height:1.7;color:var(--ink-2);
+}
+.opening-card blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--faint)}
+.opening-card .small{margin:18px 0 0;font-size:11.5px;letter-spacing:.12em;color:var(--faint)}
+.opening-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+.opening-progress{display:flex;align-items:center;gap:7px;margin-top:36px}
+.opening-progress i{display:block;width:22px;height:2px;background:var(--line-strong);transition:background .2s}
+.opening-progress i.is-on{background:var(--moss)}
+.opening-progress span{font-size:9.5px;letter-spacing:.12em;color:var(--faint);margin-left:6px}
+.skip{
+  position:absolute;right:0;top:20px;border:0;background:transparent;
+  font-size:10.5px;letter-spacing:.12em;color:var(--faint);cursor:pointer;padding:4px;
+}
+.skip:hover{color:var(--ink)}
+
+/* ============ rules ============ */
+.rules-screen{max-width:920px;margin:0 auto}
+.section-head h2{
+  font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:600;
+  letter-spacing:.03em;line-height:1.3;margin:10px 0 8px;
+}
+.section-head .sub{color:var(--muted);font-size:13px;line-height:1.7}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 8px}
+.rule-card{
+  display:flex;gap:14px;align-items:flex-start;
+  background:rgba(251,247,236,.62);border:1px solid var(--line);
+  padding:18px 18px 16px;
+  transition:border-color .2s,background .2s;
+}
+.rule-card:hover{border-color:var(--line-strong);background:rgba(251,247,236,.85)}
+.rule-icon{
+  flex:0 0 38px;width:38px;height:38px;border:1px solid var(--line-strong);
+  display:grid;place-items:center;color:var(--moss);
+}
+.rule-icon .icon{width:20px;height:20px}
+.rule-num{font-family:var(--serif);font-size:10px;color:var(--faint);letter-spacing:.12em;margin-bottom:2px}
+.rule-card h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.02em;line-height:1.4}
+.rule-card p{margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.rules-foot{
+  margin:26px 0 28px;padding:14px 0 0;border-top:1px solid var(--line);
+  font-family:var(--serif);font-size:15px;color:var(--ink-2);letter-spacing:.04em;
+}
+.center{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* ============ hud ============ */
+.hud{
+  position:relative;z-index:30;
+  width:100%;
+  max-width:1100px;margin:16px auto 0;padding:0 28px;
+}
+.hud-inner{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  gap:0;align-items:stretch;
+  background:rgba(251,247,236,.78);
+  border:1px solid var(--line-strong);
+  box-shadow:0 10px 26px rgba(32,48,42,.05);
+}
+.stat-card{padding:11px 15px 10px;border-right:1px solid var(--line);min-width:0}
+.stat-head{display:flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.stat-head .icon{width:13px;height:13px;color:var(--moss)}
+.stat-head strong{
+  margin-left:auto;font-family:var(--serif);font-size:20px;font-weight:600;
+  color:var(--ink);letter-spacing:.01em;font-variant-numeric:tabular-nums;
+}
+.stat-bar{position:relative;height:3px;background:var(--paper-3);margin-top:7px;overflow:visible}
+.stat-bar i{display:block;height:100%;background:var(--moss);width:50%;transition:width .55s var(--ease),background .3s}
+.stat-bar .tick{position:absolute;left:70%;top:-2px;width:1px;height:7px;background:var(--ink-2);opacity:.55}
+.stat-foot{margin-top:5px;font-size:9.5px;letter-spacing:.08em;color:var(--faint)}
+.stat-card.money .stat-head strong{font-size:18px}
+.stat-card.money .stat-head .icon{color:var(--amber)}
+.stat-card.is-debt .stat-head strong{color:var(--clay)}
+.stat-card.is-debt .stat-foot{color:var(--clay)}
+.stat-card.is-low .stat-head strong{color:var(--clay)}
+.stat-card.is-changed{animation:statPulse .55s var(--ease)}
+@keyframes statPulse{0%{background:rgba(63,107,85,.14)}100%{background:transparent}}
+.hud-goal{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:10px 16px;min-width:122px;
+  border-left:1px solid var(--line);
+}
+.hud-goal span{font-size:9.5px;letter-spacing:.18em;color:var(--faint)}
+.hud-goal strong{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--moss);line-height:1.1}
+.hud-goal small{font-size:9px;color:var(--faint);letter-spacing:.04em;margin-top:2px;white-space:nowrap}
+
+/* ============ turn ============ */
+.turn-screen{max-width:1040px;margin:0 auto}
+.chapter{max-width:790px;position:relative;padding-left:20px}
+.chapter::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:2px;background:var(--line-strong)}
+.chapter h2{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(34px,5vw,54px);line-height:1.18;letter-spacing:.03em;
+  margin:8px 0 12px;
+}
+.chapter h2:focus{outline:none}
+.chapter .body{
+  font-family:var(--serif);font-size:clamp(17px,1.9vw,20px);
+  line-height:1.9;color:var(--ink-2);max-width:720px;
+}
+.chapter .aside{
+  margin-top:10px;font-size:12.5px;line-height:1.7;color:var(--faint);
+  font-style:italic;max-width:640px;
+}
+.due-block{
+  max-width:790px;margin:24px 0 0;padding:14px 16px;
+  border-left:2px solid var(--amber);background:rgba(143,93,36,.06);
+}
+.due-block .due-title{font-size:10.5px;letter-spacing:.14em;color:var(--amber);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.due-block .due-title .icon{width:13px;height:13px}
+.due-block .due-title small{color:var(--faint);letter-spacing:.02em;font-size:10px}
+.due-item{margin-top:8px}
+.due-item p{font-size:13px;line-height:1.65;color:var(--ink-2)}
+.due-item .due-from{font-size:10px;color:var(--faint);margin-top:2px}
+.due-item .chips{margin-top:6px}
+.due-strips{
+  max-width:790px;margin:18px 0 0;display:flex;flex-direction:column;gap:7px;
+}
+.due-strip{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:7px 12px;border-left:2px solid var(--amber);
+  background:rgba(143,93,36,.06);
+  font-size:12px;line-height:1.55;color:var(--ink-2);
+}
+.due-strip-label{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;letter-spacing:.12em;color:var(--amber);white-space:nowrap;
+}
+.due-strip-label .icon{width:12px;height:12px}
+.due-strip-text{flex:1 1 300px;min-width:0}
+.due-strip-text small{color:var(--faint);font-size:10px;margin-left:5px}
+.due-strip-chips{display:flex;flex-wrap:wrap;gap:4px}
+.options-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  margin:22px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.options-head h3{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.05em}
+.options-head span{font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.option-card{
+  width:100%;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:8px;
+  min-height:300px;padding:16px 15px 14px;
+  background:rgba(251,247,236,.58);
+  border:1px solid var(--line);
+  transition:transform .22s var(--ease),border-color .22s,background .22s,box-shadow .22s;
+  animation:optionRise .48s var(--ease) both;
+  animation-delay:calc(var(--i) * 70ms);
+}
+@keyframes optionRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.option-card:hover,.option-card:focus-visible{
+  border-color:var(--moss);background:var(--paper-bright);
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(32,48,42,.09);
+}
+.option-card:active{transform:translateY(-1px)}
+.option-top{display:flex;align-items:center;gap:8px}
+.option-key{
+  width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;
+  border:1px solid var(--line-strong);font-family:var(--serif);font-size:12px;color:var(--ink-2);
+}
+.option-tag{
+  margin-left:auto;font-size:10px;letter-spacing:.08em;color:var(--muted);
+  border:1px solid var(--line);padding:2px 7px;background:rgba(245,239,226,.6);
+}
+.option-title{display:block;font-family:var(--serif);font-size:19px;line-height:1.38;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+.option-desc{display:block;font-size:12.5px;line-height:1.72;color:var(--muted);flex:0 0 auto}
+.option-cost{display:block;font-size:10.5px;line-height:1.5;color:var(--faint)}
+.option-cost b{font-weight:500;color:var(--ink-2)}
+.option-effects{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px}
+.option-later{
+  display:block;margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);
+  font-size:10.5px;line-height:1.55;color:var(--muted);
+}
+.option-later .later-label{display:flex;align-items:center;gap:5px;color:var(--amber);font-size:9.5px;letter-spacing:.10em;margin-bottom:3px}
+.option-later .later-label .icon{width:11px;height:11px}
+.option-later .later-note{display:block;color:var(--faint);margin-bottom:5px}
+.option-later .option-effects{gap:4px}
+.turn-hint{margin-top:13px;font-size:10.5px;letter-spacing:.08em;color:var(--faint);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.turn-hint .keycap{display:inline-block;border:1px solid var(--line);padding:1px 5px;font-size:9.5px;color:var(--muted);background:rgba(251,247,236,.6)}
+
+/* ============ chips ============ */
+.chip{
+  display:inline-flex;align-items:center;gap:3px;
+  border:1px solid var(--line);background:rgba(251,247,236,.5);
+  padding:2px 6px;font-size:10.5px;line-height:1.45;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.chip.eco{color:var(--river)}
+.chip.live{color:var(--moss)}
+.chip.money{color:var(--amber)}
+.chip.neg{color:var(--clay)}
+.chip .icon{width:10px;height:10px}
+
+/* ============ feedback ============ */
+.feedback-screen{max-width:840px;margin:0 auto}
+.feedback-screen h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.8vw,48px);
+  line-height:1.25;letter-spacing:.02em;margin:10px 0 20px;
+}
+.scene-quote{
+  margin:22px 0 26px;padding:2px 0 2px 20px;border-left:2px solid var(--moss);
+  font-family:var(--serif);font-size:clamp(18px,2.2vw,23px);line-height:1.85;color:var(--ink-2);
+}
+.ledger{
+  border:1px solid var(--line-strong);background:rgba(251,247,236,.62);
+  padding:0;margin:24px 0 20px;
+}
+.ledger-row{display:flex;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.ledger-row:last-child{border-bottom:0}
+.ledger-label{
+  flex:0 0 72px;font-size:9.5px;letter-spacing:.14em;color:var(--faint);padding-top:3px;
+}
+.ledger-body{min-width:0;flex:1}
+.ledger-body .chips{display:flex;flex-wrap:wrap;gap:5px}
+.ledger-body p{font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:5px}
+.ledger-body .later-note{color:var(--ink-2);font-size:13px;line-height:1.7}
+.ledger-row.later .ledger-label{color:var(--amber)}
+.now-line{
+  display:flex;gap:13px;flex-wrap:wrap;align-items:center;
+  margin:16px 0 20px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:11px;color:var(--faint);letter-spacing:.06em;
+}
+.now-line b{font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.feedback-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+.policy-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:0;border-bottom:1px dashed var(--line-strong);background:transparent;
+  color:var(--moss);font-size:11px;letter-spacing:.04em;padding:2px 0;cursor:pointer;
+}
+.policy-chip:hover{color:var(--moss-deep);border-bottom-color:var(--moss)}
+.policy-chip .icon{width:12px;height:12px}
+.policy-chip span{font-size:12px;color:var(--faint)}
+
+/* ============ crisis ============ */
+.crisis-screen{max-width:860px;margin:0 auto}
+.crisis-screen h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(36px,5.4vw,58px);
+  line-height:1.18;letter-spacing:.02em;margin:10px 0 16px;
+}
+.crisis-screen .body{font-family:var(--serif);font-size:clamp(17px,2vw,20px);line-height:1.9;color:var(--ink-2);max-width:720px}
+.storm-card{
+  position:relative;overflow:hidden;margin:30px 0 22px;padding:22px 22px 20px;
+  border:1px solid rgba(63,100,111,.34);
+  background:linear-gradient(165deg,rgba(63,100,111,.13),rgba(63,100,111,.035));
+}
+.storm-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(112deg,transparent 0 17px,rgba(63,100,111,.12) 17px 18px);
+}
+.storm-card > *{position:relative;z-index:1}
+.storm-check{font-size:10px;letter-spacing:.18em;color:var(--river)}
+.storm-card h3{
+  font-family:var(--serif);font-size:clamp(25px,3.4vw,34px);font-weight:600;
+  line-height:1.3;margin:8px 0 8px;color:var(--ink);
+}
+.storm-card p{font-size:13px;line-height:1.75;color:var(--ink-2);max-width:680px}
+.storm-card blockquote{
+  margin:16px 0 14px;padding-left:13px;border-left:2px solid var(--river);
+  font-family:var(--serif);font-size:15px;line-height:1.75;color:var(--muted);
+}
+.storm-card .chips{display:flex;gap:6px;flex-wrap:wrap}
+.storm-card .chip{background:rgba(251,247,236,.55)}
+.crisis-screen .btn{margin-top:8px}
+
+/* ============ ending ============ */
+.ending-screen{max-width:1040px;margin:0 auto}
+.ending-head{display:flex;gap:28px;align-items:flex-start;margin-bottom:26px}
+.stamp{
+  flex:0 0 104px;width:104px;height:104px;position:relative;
+  border:2px solid var(--clay);color:var(--clay);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--clay);
+  animation:stampIn .65s var(--ease) both;
+}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.4) rotate(-9deg)}65%{opacity:1;transform:scale(.96) rotate(-3deg)}100%{transform:scale(1) rotate(-3deg)}}
+.stamp .stamp-word{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--serif);font-size:25px;line-height:1.05;letter-spacing:.10em;font-weight:600;
+}
+.stamp .stamp-grade{font-size:9px;letter-spacing:.24em;margin-top:6px;opacity:.8}
+.stamp.excellent{color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--gold)}
+.stamp.good{color:var(--moss);border-color:var(--moss);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--moss)}
+.stamp.partial{color:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--amber)}
+.stamp.fail_eco,.stamp.fail_live{color:var(--clay);border-color:var(--clay)}
+.ending-title-wrap{min-width:0;padding-top:2px}
+.ending-title-wrap .eyebrow{color:var(--muted)}
+.ending-title-wrap h2{
+  font-family:var(--serif);font-weight:600;font-size:clamp(38px,5.4vw,62px);
+  line-height:1.14;letter-spacing:.03em;margin:8px 0 8px;
+}
+.epigraph{font-family:var(--serif);font-size:clamp(16px,1.9vw,20px);line-height:1.7;color:var(--muted);letter-spacing:.02em}
+.ending-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(280px,.72fr);gap:32px;align-items:start}
+.ending-story p{font-family:var(--serif);font-size:16.5px;line-height:1.95;color:var(--ink-2);margin-bottom:14px}
+.ending-story .ending-note{
+  margin-top:20px;padding:12px 0 12px 14px;border-left:2px solid var(--amber);
+  font-family:var(--sans);font-size:12.5px;line-height:1.75;color:var(--muted);
+}
+.ending-story .coda{
+  margin-top:24px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--serif);font-size:18px;color:var(--moss-deep);letter-spacing:.04em;
+}
+.report{
+  background:rgba(251,247,236,.78);border:1px solid var(--line-strong);
+  padding:18px 18px 16px;box-shadow:0 14px 34px rgba(32,48,42,.06);
+}
+.report-title{font-size:10px;letter-spacing:.18em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:2px}
+.report-row{padding:10px 0;border-bottom:1px solid var(--line)}
+.report-row:last-of-type{border-bottom:0}
+.report-row .report-line{display:flex;align-items:baseline;gap:8px}
+.report-row .report-label{font-size:10.5px;letter-spacing:.10em;color:var(--muted)}
+.report-row strong{margin-left:auto;font-family:var(--serif);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.report-row .report-unit{font-size:10px;color:var(--faint);margin-left:2px}
+.report-row .report-bar{position:relative;height:4px;background:var(--paper-3);margin-top:7px}
+.report-row .report-bar i{display:block;height:100%;background:var(--moss);width:0;transition:width .7s var(--ease)}
+.report-row .report-bar .tick{position:absolute;left:70%;top:-2px;width:1px;height:8px;background:var(--ink-2);opacity:.5}
+.report-row .report-bar.eco i{background:var(--river)}
+.report-row .report-bar.live i{background:var(--moss)}
+.report-row.money strong{color:var(--amber)}
+.report-row.money.is-debt strong{color:var(--clay)}
+.report-mutual{display:flex;align-items:baseline;gap:8px;padding:11px 0 4px;font-size:10.5px;letter-spacing:.10em;color:var(--muted)}
+.report-mutual strong{margin-left:auto;font-family:var(--serif);font-size:19px;color:var(--ink)}
+.report-line-note{margin-top:8px;font-size:11px;line-height:1.65;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.report-line-note.debt{color:var(--clay)}
+.report-grade-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.08em;color:var(--faint)}
+.report-grade-line b{font-family:var(--serif);font-size:14px;color:var(--moss);font-weight:600;letter-spacing:.08em}
+
+.timeline{margin:44px 0 0}
+.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line-strong);padding-bottom:10px;margin-bottom:16px}
+.section-title h3{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.05em}
+.section-title span{font-size:10px;letter-spacing:.10em;color:var(--faint)}
+.tl{position:relative;padding-left:20px}
+.tl::before{content:"";position:absolute;left:4px;top:6px;bottom:8px;width:1px;background:var(--line)}
+.tl-row{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl-row:last-child{border-bottom:0}
+.tl-row::before{content:"";position:absolute;left:-19px;top:18px;width:7px;height:7px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 3px var(--paper)}
+.tl-row.crisis::before{background:var(--river)}
+.tl-year{font-size:10px;line-height:1.5;letter-spacing:.06em;color:var(--faint);padding-top:2px}
+.tl-main strong{display:block;font-family:var(--serif);font-size:15.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+.tl-main .tl-option{font-size:10.5px;color:var(--faint);line-height:1.55;margin-top:1px}
+.tl-main .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tl-main .chip{font-size:9.5px;padding:1px 5px}
+.tl-row.crisis{background:rgba(63,100,111,.045);padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px}
+.tl-row.crisis .tl-main strong{color:var(--river)}
+.policies{margin:40px 0 0}
+.policy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.policy-card{
+  position:relative;padding:15px 15px 14px;
+  border:1px solid var(--line);background:rgba(251,247,236,.55);
+}
+button.policy-card{
+  display:block;width:100%;text-align:left;font:inherit;color:inherit;
+  cursor:pointer;transition:border-color .2s,background .2s;
+}
+button.policy-card:hover{border-color:var(--moss);background:rgba(251,247,236,.9)}
+.policy-card.is-used{border-color:rgba(63,107,85,.5);background:rgba(63,107,85,.055)}
+.policy-card .policy-tag{display:inline-block;font-size:9px;letter-spacing:.14em;color:var(--faint);border:1px solid var(--line);padding:1px 5px;margin-bottom:7px}
+.policy-card.is-used .policy-tag{color:var(--moss);border-color:rgba(63,107,85,.38)}
+.policy-card h4{font-family:var(--serif);font-size:14px;font-weight:600;line-height:1.5;margin:0 0 6px;letter-spacing:.01em}
+.policy-card p{font-size:11px;line-height:1.7;color:var(--muted)}
+.policy-card .policy-title{display:block;font-family:var(--serif);font-size:14px;font-weight:600;line-height:1.5;margin:0 0 6px;letter-spacing:.01em}
+.policy-card .policy-text{display:block;font-size:11px;line-height:1.7;color:var(--muted)}
+.policy-card .used-mark{position:absolute;right:10px;top:10px;font-size:8.5px;letter-spacing:.06em;color:var(--moss);opacity:.9}
+.ending-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line-strong)}
+.ending-actions .spacer{flex:1}
+
+/* ============ modal / toast ============ */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(25,35,30,.46);backdrop-filter:blur(2px)}
+.modal-card{
+  position:relative;z-index:1;width:min(760px,100%);max-height:84vh;overflow:auto;
+  background:var(--paper-bright);border:1px solid var(--line-strong);
+  box-shadow:0 30px 90px rgba(0,0,0,.22);
+  animation:modalIn .28s var(--ease) both;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+.modal-head{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 20px;border-bottom:1px solid var(--line);background:var(--paper-bright);
+}
+.modal-head h2{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.03em}
+.modal-close{border:1px solid var(--line);background:transparent;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1;color:var(--muted)}
+.modal-close:hover{color:var(--ink);border-color:var(--line-strong)}
+.modal-body{padding:20px 22px 24px}
+.modal-body .rules-grid{margin-top:0}
+.modal-body .policy-grid{grid-template-columns:1fr 1fr}
+.modal-body .policy-card p{font-size:12px}
+.modal-note{font-size:12px;line-height:1.75;color:var(--muted);margin-top:12px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);
+  z-index:90;background:var(--ink);color:var(--paper-bright);
+  font-size:12px;letter-spacing:.04em;padding:9px 15px;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ responsive ============ */
+@media (max-width:900px){
+  .title-grid{grid-template-columns:1fr;gap:30px}
+  .dossier{display:none}
+  .title-screen{min-height:auto;display:block;padding-top:18px}
+  .title-main h1{font-size:clamp(52px,12vw,78px)}
+  .rules-grid{grid-template-columns:1fr}
+  .options{grid-template-columns:1fr;gap:11px}
+  .option-card{min-height:0}
+  .option-later{margin-top:2px}
+  .ending-grid{grid-template-columns:1fr;gap:22px}
+  .report{order:-1}
+  .policy-grid{grid-template-columns:1fr 1fr}
+  .ending-head{gap:18px}
+  .stamp{flex-basis:88px;width:88px;height:88px}
+  .stamp .stamp-word{font-size:21px}
+  .hud-inner{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hud-goal{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-end;gap:8px;padding:7px 14px;border-left:0;border-top:1px solid var(--line);min-width:0}
+  .hud-goal strong{font-size:18px}
+  .hud-goal small{margin-top:0}
+}
+@media (max-width:720px){
+  .topbar-inner{padding:10px 16px}
+  .brand-copy small{display:none}
+  .brand-copy strong{font-size:16px}
+  .brand-mark{width:27px;height:27px;flex-basis:27px;font-size:17px}
+  .view{padding:26px 16px 74px}
+  .hud{padding:0 16px;margin-top:12px}
+  .footer{padding:0 16px 22px;font-size:9.5px;gap:6px;flex-direction:column}
+  .stat-card{padding:9px 10px 8px}
+  .stat-head{font-size:9.5px;letter-spacing:.06em;gap:4px}
+  .stat-head strong{font-size:17px}
+  .stat-card.money .stat-head strong{font-size:15px}
+  .stat-head .icon{width:11px;height:11px}
+  .stat-foot{font-size:8.5px}
+  .chapter{padding-left:14px}
+  .chapter .body{font-size:16px;line-height:1.85}
+  .chapter h2{font-size:clamp(31px,8vw,42px)}
+  .options-head{margin-top:24px;align-items:flex-start;flex-direction:column;gap:2px}
+  .options-head h3{font-size:18px}
+  .option-card{padding:14px 14px 13px}
+  .option-title{font-size:18px}
+  .option-desc{font-size:12px}
+  .scene-quote{font-size:17px;line-height:1.8}
+  .feedback-screen h2{font-size:clamp(29px,7.4vw,38px)}
+  .ledger-row{flex-direction:column;gap:6px;padding:12px 13px}
+  .ledger-label{flex-basis:auto;padding-top:0}
+  .crisis-screen h2{font-size:clamp(33px,9vw,44px)}
+  .storm-card{padding:17px 15px 16px;margin-top:22px}
+  .ending-head{flex-direction:row;align-items:center;gap:14px}
+  .ending-title-wrap h2{font-size:clamp(31px,7.8vw,42px)}
+  .epigraph{font-size:14px}
+  .ending-story p{font-size:15px;line-height:1.85}
+  .report{padding:15px}
+  .report-row strong{font-size:20px}
+  .timeline{margin-top:32px}
+  .tl-row{grid-template-columns:72px minmax(0,1fr);gap:10px}
+  .tl-year{font-size:9.5px}
+  .tl-main strong{font-size:14px}
+  .policy-grid{grid-template-columns:1fr}
+  .section-title h3{font-size:19px}
+  .ending-actions{gap:8px}
+  .ending-actions .spacer{display:none}
+  .ending-actions .btn{flex:1 1 auto}
+  .ending-actions .btn.text{flex:0 0 auto}
+  .opening-card{padding-top:12px}
+  .opening-line{font-size:clamp(20px,5.4vw,27px)}
+  .opening-screen{min-height:calc(100vh - 210px)}
+  .skip{top:8px}
+  .modal{padding:10px}
+  .modal-body .policy-grid{grid-template-columns:1fr}
+  .title-main h1::before{width:5px;margin-right:12px}
+  .subtitle{padding-left:16px}
+}
+@media (max-width:400px){
+  .top-actions .ghost{font-size:11.5px;padding:4px 5px}
+  .year-pill{font-size:9.5px;padding:3px 6px}
+  .stat-head strong{font-size:15px}
+  .stat-card.money .stat-head strong{font-size:13px}
+  .hud-goal small{display:none}
+  .option-tag{font-size:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body data-screen="title">
+<div class="landscape" aria-hidden="true">
+<svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" width="100%" height="100%">
+  <circle class="sun" cx="1108" cy="186" r="72"></circle>
+  <path class="m-back" d="M0,520 C160,470 260,380 420,400 C560,418 620,330 780,350 C940,370 1050,300 1200,330 C1320,355 1390,420 1440,400 L1440,720 L0,720 Z"></path>
+  <path class="m-mid" d="M0,590 C150,540 260,470 420,490 C600,515 660,430 820,450 C980,470 1080,410 1220,450 C1340,485 1400,540 1440,520 L1440,720 L0,720 Z"></path>
+  <path class="m-front" d="M0,660 C180,620 300,570 480,590 C650,610 760,540 920,560 C1080,580 1200,540 1440,580 L1440,720 L0,720 Z"></path>
+  <path class="river" d="M748,720 C728,650 814,618 774,564 C744,522 694,506 708,452"></path>
+  <path class="bird" d="M936,238 q10,-9 20,0 q10,-9 20,0"></path>
+  <path class="bird" d="M1002,206 q8,-7 16,0 q8,-7 16,0"></path>
+  <path class="bird" d="M884,196 q7,-6 14,0 q7,-6 14,0"></path>
+</svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4C11 4 5 8 5 15c0 2 1 4 3 5 6-1 11-6 12-16Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 21c3-6 7-9 12-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-4 2.6-6 6-6s6 2 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 14.6c1-.4 2-.5 3-.3 1.8.3 3 1.6 3 3.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="icon-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9.5h6M9 12h6M12 8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-hand" viewBox="0 0 24 24"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-4.5a1.5 1.5 0 0 1 3 0V10m0-3a1.5 1.5 0 0 1 3 0v5.5c0 4-2.5 6.5-6 6.5-2.5 0-4.5-1.5-5.8-4L3.8 12a1.6 1.6 0 0 1 2.6-1.8L8 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5c3-1 6-1 8 0 2-1 5-1 8 0v13c-3-1-6-1-8 0-2-1-5-1-8 0v-13Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 5.5v13" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="icon-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 3.5 3.5 0 0 1 17 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 18l-1 2M12 18l-1 3M16 18l-1 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand" data-action="home" aria-label="回到封面">
+      <span class="brand-mark">青</span>
+      <span class="brand-copy"><strong>青山答卷</strong><small>一座山与一村人的五年</small></span>
+    </button>
+    <div class="top-actions">
+      <span id="yearPill" class="year-pill" hidden></span>
+      <button class="ghost" data-action="help">规则</button>
+      <button class="ghost" id="restartTop" data-action="restart" hidden>重开</button>
+    </div>
+  </div>
+</header>
+
+<div id="hud" class="hud" hidden>
+  <div class="hud-inner">
+    <div class="stat-card" id="statEco">
+      <div class="stat-head"><svg class="icon"><use href="#icon-leaf"></use></svg><span>生态</span><strong id="ecoValue">50</strong></div>
+      <div class="stat-bar"><i id="ecoBar"></i><b class="tick"></b></div>
+      <div class="stat-foot">目标 70</div>
+    </div>
+    <div class="stat-card" id="statLive">
+      <div class="stat-head"><svg class="icon"><use href="#icon-people"></use></svg><span>民生</span><strong id="liveValue">50</strong></div>
+      <div class="stat-bar"><i id="liveBar"></i><b class="tick"></b></div>
+      <div class="stat-foot">目标 70</div>
+    </div>
+    <div class="stat-card money" id="statMoney">
+      <div class="stat-head"><svg class="icon"><use href="#icon-coin"></use></svg><span>村账</span><strong id="moneyValue">100 万</strong></div>
+      <div class="stat-foot" id="moneyFoot">可支配</div>
+    </div>
+    <div class="hud-goal"><span>双账目标</span><strong>70</strong><small>少一样，都不算交卷</small></div>
+  </div>
+</div>
+
+<main id="view" class="view" tabindex="-1"></main>
+
+<footer class="footer">
+  <span>青溪村 · 一个虚构的故事</span>
+  <span>政策机制取材于公开实践 · 数值为玩法抽象，不作为政策依据</span>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-action="close-modal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h2 id="modalTitle">怎么玩</h2><button class="modal-close" data-action="close-modal" aria-label="关闭">×</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<p id="statAnnounce" class="sr-only" aria-live="polite"></p>
+
+<script id="game-data" type="application/json">{"meta":{"title":"青山答卷","subtitle":"一座山与一村人的五年","oneLiner":"你是回乡的驻村第一书记。五年，五个决定，让青山留下来，也让人留下来。","audience":"16—45 岁普通公众、高校学生、基层干部培训与主题展览观众","duration":"约 5 分钟","version":"1.0","fiction":"青溪村、云岭县与所有人物均为虚构。政策机制取材于公开实践，数值为玩法抽象，不作为政策依据。"},"start":{"eco":50,"live":50,"money":100},"thresholds":{"win":70,"fail":50,"excellent":85,"excellentMoney":0,"excellentMutual":5},"hud":{"eco":"生态","live":"民生","money":"村账","unit":"万","yearPrefix":"第","yearSuffix":"年","turn":"第 {n} / 5 个决定","help":"查看规则","progress":"五年的进度"},"opening":[{"eyebrow":"第一年 · 春","lines":["青溪村在云岭半山腰。","五年前，矿车从这里拉走石头，也带走了山的一角。","今年春天，你回来了。"],"small":"云岭县 · 青溪村"},{"eyebrow":"你 · 林小满","lines":["你是林小满，生态学硕士。","五年前，你从这条山路走出去；现在，县里的任命书把你送了回来。"],"small":"青溪村驻村第一书记"},{"eyebrow":"村口 · 老槐树下","lines":["县里的任命书很薄，老支书递来的茶很烫。","他没问你带了什么项目，只往山上指了指。"],"quote":"山要绿，人也要活。两样都占，才算本事。","speaker":"老支书 周德山"},{"eyebrow":"你面前的五年","lines":["从今天起，你有五年。","五个决定，一条河，一村人。","生态和民生，都要到 70。"],"small":"少一样，都不算交卷。"},{"eyebrow":"先说清楚","lines":["这不是一道选对就赢的题。","每一次选择，都要从别处拿走一点什么。","有些账当场结清，有些账，几年后才来敲你的门。"],"button":"推门进村"}],"rules":{"eyebrow":"五年 · 三本账","title":"先把账本看清楚","items":[{"icon":"leaf","title":"两本账，都要到 70","text":"生态与民生从 50 起步。任一掉到 50 以下，就是硬失败；都到 70，才算交卷。"},{"icon":"coin","title":"村账不是无限的","text":"村集体可支配资金 100 万。花超了会欠账，欠账要还，也会影响最后的评价。"},{"icon":"clock","title":"有些账，几年后才到","text":"每次选择都有即时变化，也可能埋下「远期」效果。第三年秋，一场暴雨会来查账。"},{"icon":"hand","title":"三个选项，一次落笔","text":"点击选项，或按键盘 1 / 2 / 3。决定不能撤回，但整局可以重来。"}],"foot":"没有标准答案，只有你愿意承担的后果。","button":"开始这五年"},"turns":[{"n":1,"year":"第一年","season":"春","seasonKey":"spring","title":"矿场的尘","body":"矿场的传送带还在响。村会计说，它养着村里三十七户人家；可青溪河已经三年没清过。关停通知压在桌上，等你签字。","aside":"你的第一个决定，会决定这座山往后五年的脾气。","options":[{"id":"A","title":"先关矿，再复绿","tag":"先护山","desc":"今天签字关停，申请矿山修复资金，把矿坑填土种草。三十七户的生计，另想办法。","cost":"关停补偿与复绿工程","effects":{"eco":14,"live":-12,"money":-28},"later":{"turn":2,"effects":{"eco":2,"live":0,"money":0},"note":"第一批草籽在矿坑边发了芽。"},"feedback":"签字那天，矿场门口站了半村人。老矿工陈大山把安全帽放在你脚边，没说话。","mutual":false,"resultTitle":"山安静了，饭碗也轻了","policyIndex":0},{"id":"B","title":"限期整改，边采边治","tag":"缓一缓","desc":"给矿场两年时间，边开采边治理。眼前的饭碗先保住，山的事慢慢来。","cost":"整改验收与监测","effects":{"eco":2,"live":4,"money":-8},"later":{"turn":3,"effects":{"eco":-8,"live":2,"money":0},"note":"矿场越界开采，被卫星图拍了个正着。"},"feedback":"矿场挂上了绿色的牌子。可夜里，卡车还是往山里开。","mutual":false,"resultTitle":"绿色的牌子，夜里的卡车","policyIndex":null},{"id":"C","title":"矿工转护林员","tag":"边护边用","desc":"关停矿场，把矿工培训成生态护林员。工资从公益岗位和村集体收入里出。","cost":"转岗培训与半年工资","effects":{"eco":7,"live":1,"money":-24},"later":{"turn":3,"effects":{"eco":0,"live":8,"money":0},"note":"护林队领到第一笔工资，巡山的路也踩出来了。"},"feedback":"第一个月，陈大山学会了用手机巡山打卡。他说，这山他挖了半辈子，第一次认真看它。","mutual":true,"resultTitle":"矿灯灭了，袖标亮了","policyIndex":1}]},{"n":2,"year":"第二年","season":"夏","seasonKey":"summer","title":"山下的田","body":"坡地上种着玉米。一场雨下来，泥水顺着坡流进青溪河。县里推行退耕还林，按亩给补助；可玉米是村里人半年的口粮。","aside":"三百亩坡地，等一个说法。","options":[{"id":"A","title":"整坡退耕还林","tag":"先护山","desc":"三百亩坡地全部退耕，种本地乔木和灌草。补助按年发，缺口村里先扛。","cost":"补助缺口与苗木","effects":{"eco":11,"live":-13,"money":-14},"later":{"turn":4,"effects":{"eco":0,"live":5,"money":0},"note":"林下菌菇出了第一茬，妇女们在山脚支起了烘干房。"},"feedback":"发补助那天，有人把玉米棒子摆在你办公室门口。你没让人收，摆了一夜。","mutual":false,"resultTitle":"坡上退回一片林子","policyIndex":0},{"id":"B","title":"石坎梯田，林药套种","tag":"边护边用","desc":"不搞一刀切。坡地改石坎梯田，坡顶留林，田里套种黄精和天麻。","cost":"石坎、苗木与两年管护","effects":{"eco":6,"live":5,"money":-18},"later":{"turn":4,"effects":{"eco":0,"live":6,"money":0},"note":"药田第一次分红，最反对的老汉也来按了手印。"},"feedback":"石坎垒了整整一个夏天。老支书说，这活慢，可慢的东西站得久。","mutual":true,"resultTitle":"石坎一层层，药田慢慢绿","policyIndex":0},{"id":"C","title":"流转给公司种速生林","tag":"先解近渴","desc":"把坡地整体流转给外地公司，种单一速生林。租金一次付清，村民还能去务工。","cost":"不花钱，先收租","effects":{"eco":-8,"live":11,"money":20},"later":{"turn":4,"effects":{"eco":-3,"live":-4,"money":0},"note":"速生林把地力抽薄了，村民堵在公司门口要退租。"},"feedback":"签约仪式很热闹，红绸子拉了一整条街。你注意到，山上的鸟少了。","mutual":false,"resultTitle":"红绸子拉过，鸟声少了","policyIndex":null}]},{"n":3,"year":"第三年","season":"秋","seasonKey":"autumn","title":"河往哪里走","body":"水退之后，县里拨了修复资金，也问你要一个长久之计。河还横在那里，像一道没缝合的口子。","aside":"这一笔，不只是修河。是决定以后还怕不怕水。","options":[{"id":"A","title":"加高河堤，清淤拓宽","tag":"工程解法","desc":"水泥护岸，河道清淤，先把水挡住。见效快，鱼虾回不来了。","cost":"护岸与清淤工程","effects":{"eco":1,"live":8,"money":-20},"later":null,"feedback":"河堤修得笔直。孩子们有了新篮球场，河里的石头被挖走了。","mutual":false,"resultTitle":"水挡住了，河瘦了","policyIndex":null},{"id":"B","title":"退田还河，恢复湿地","tag":"系统解法","desc":"把低洼的二十亩田还给河，挖浅塘、种芦苇，给洪水留出地方。","cost":"退田补偿与湿地营造","effects":{"eco":12,"live":-5,"money":-24},"later":{"turn":5,"effects":{"eco":3,"live":6,"money":0},"note":"湿地来了白鹭，观鸟的人住满了阿禾家的三间房。"},"feedback":"退田那天，几户人家在田埂上坐到天黑。转年夏天，水自己漫进了芦苇荡。","mutual":true,"resultTitle":"把二十亩田，还给河","policyIndex":0},{"id":"C","title":"清淤卖砂，以河养河","tag":"应急变现","desc":"把清淤的砂石公开拍卖，钱用来修房和补贴。河道挖深了，水也走得快了。","cost":"不花钱，还能进账","effects":{"eco":-6,"live":7,"money":14},"later":{"turn":5,"effects":{"eco":-2,"live":0,"money":0},"note":"河床下切，岸边的老柳树根露了出来。"},"feedback":"拍卖那天，砂石车排到了镇上。老人们说，河瘦了。","mutual":false,"resultTitle":"砂石车走了，河床低了","policyIndex":null}]},{"n":4,"year":"第四年","season":"冬","seasonKey":"winter","title":"山外的客人","body":"阿禾的短视频把青溪村拍火了。周末，进山的车排到镇上。有人要在河湾修玻璃栈道，也有人问：你们这儿，是不是快成国家公园了？","aside":"流量是好东西。可山不会说话，你得替它说。","options":[{"id":"A","title":"国家公园入口社区","tag":"保护性开发","desc":"申报入口社区，和保护区一起做预约限流、自然教育步道；村民开民宿、做导览。","cost":"步道、培训与统一标识","effects":{"eco":6,"live":5,"money":-15},"later":{"turn":5,"effects":{"eco":0,"live":7,"money":0},"note":"研学团住进老屋，淡季也有人来了。"},"feedback":"第一批预约游客只有四十人。阿禾说，少，可是每个人都记住了溪水的名字。","mutual":true,"resultTitle":"四十个客人，记住了溪水","policyIndex":2},{"id":"B","title":"流量全开，玻璃栈道","tag":"流量变现","desc":"引进公司建栈道、索道和网红打卡点，来多少接多少，年底分红。","cost":"不花钱，年底还有分红","effects":{"eco":-10,"live":12,"money":24},"later":{"turn":5,"effects":{"eco":-5,"live":-6,"money":0},"note":"河水浑了，差评上了热搜，民宿退订了一半。"},"feedback":"开业那天，停车场停满了大巴。你站在栈道上往下看，河湾像一道被拉开的伤口。","mutual":false,"resultTitle":"栈道很亮，河湾有了伤","policyIndex":null},{"id":"C","title":"生态补偿 + 林业碳票","tag":"补偿解法","desc":"和下游城市签断面水质补偿协议，把这片林的碳汇做成林业碳票，卖给愿意买单的企业。","cost":"监测设备与项目申报","effects":{"eco":6,"live":2,"money":14},"later":{"turn":5,"effects":{"eco":0,"live":0,"money":6},"note":"补偿款和碳票的钱一起到账，虽然不多，但每年都有。"},"feedback":"签字那天没什么仪式。合同上写着：水质每提升一个类别，补偿款上浮。你忽然觉得，山终于被当成了一回事。","mutual":true,"resultTitle":"一纸合同，山有了价","policyIndex":3}]},{"n":5,"year":"第五年","season":"春","seasonKey":"final","title":"最后一笔钱","body":"第五年开春。山绿了一些，河清了一些。县里把最后一笔衔接资金打到村账上，数目不大，问你怎么用。","aside":"这是你任期内最后一个决定。","options":[{"id":"A","title":"自然教育营地","tag":"绿色生活","desc":"把废弃矿坑改成自然教育营地，定一条低碳村规：垃圾分类、公交进山、光盘行动换积分。","cost":"营地改造与课程开发","effects":{"eco":5,"live":6,"money":-24},"later":null,"feedback":"开营第一天，孩子们在矿坑边种下了三十棵枫杨。讲解牌上写：这里曾经挖出过石头，现在长出了树。","mutual":false,"resultTitle":"矿坑边，种下三十棵枫杨","policyIndex":4},{"id":"B","title":"户户分红","tag":"先顾人","desc":"把账上的钱按人头分下去，家家有份。账面好看，可明年呢？","cost":"一次分完","effects":{"eco":0,"live":11,"money":-30},"later":null,"feedback":"分红那天，村委会门口排起长队。陈大山领了钱，转身去镇上买了十双胶鞋。他说，上山费鞋。","mutual":false,"resultTitle":"钱分完了，明年再说","policyIndex":null},{"id":"C","title":"两山合作社","tag":"边护边用","desc":"成立村集体合作社，把护林、碳汇、民宿、绿色积分装进一个盘子，村民入股，年底按股分红。","cost":"启动资金与一年运营","effects":{"eco":7,"live":9,"money":-34},"later":null,"feedback":"合作社的牌子挂在老祠堂门口。第一笔分红不多，可账本上第一次有了「生态」这一栏。","mutual":true,"resultTitle":"老祠堂门口，多了一块牌子","policyIndex":5}]}],"crisis":{"eyebrow":"第三年 · 秋","title":"一场秋汛","body":"入秋第一场雨，下了三天三夜。青溪河涨到堤面，村口的石桥被冲断。","levels":[{"min":70,"name":"山替人挡了一下","detail":"护林员在雨夜发现后山裂缝，敲锣叫醒沿河七户人家。无人伤亡，两间旧屋进了水。","effects":{"eco":0,"live":-2,"money":-8},"line":"陈大山说，要不是这两年把坡上的树补起来，水不会退得这么快。","tone":"calm"},{"min":55,"name":"水漫过了田埂","detail":"洪水冲走两间旧屋，半年的收成泡在水里。人没事，可村里安静了很久。","effects":{"eco":0,"live":-7,"money":-12},"line":"老支书蹲在田边，捏了一把泥。他说，山还没缓过来。","tone":"warn"},{"min":0,"name":"后山滑坡了","detail":"泥水灌进村小学。所幸是夜里，教室里没人。三间教室、两亩菜地，都没了。","effects":{"eco":-4,"live":-12,"money":-18},"line":"你站在操场的泥里，第一次觉得，山也会记仇。","tone":"bad"}],"button":"去村里看看"},"endings":{"excellent":{"key":"excellent","grade":"优秀","seal":"共生","title":"山河回信","epigraph":"你把山还给了人，也把人留给了山。","paras":["第五年秋天，县里的验收组来了。他们沿新修的步道走了一圈，在湿地边站了很久。带队的人说，青溪河的断面水质，从Ⅳ类回到了Ⅱ类。","村账上还留着一点余钱，林子、湿地和那支护林队都在。陈大山说，从前他一天能挖十车石头，现在他一天能走二十里山路。","你在答卷最后一行写下：山还是那座山，人还是那些人。只是他们看彼此的眼神，变了。"],"coda":"人不负青山，青山定不负人。"},"good":{"key":"good","grade":"良好","seal":"青山","title":"青山与炊烟","epigraph":"两本账都翻过来了，只是还没有到最从容的时候。","paras":["第五年秋天，村口的石桥重修了。桥头立了一块小牌子，没写领导名字，只写了一行小字：这五年，是大家一起走的。","山没有一下子全绿，河也没有一下子全清。可村委会的桌上多了一本记着树和水的册子，阿禾的民宿开始挑客人，村里第一次有人主动问：今年的树，补在哪一面坡？","你交上去的答卷不算满分。但你知道，这页纸不是终点，是下一任接着写的地方。"],"coda":"慢慢来，比较快。"},"partial":{"key":"partial","grade":"合格","seal":"未竟","title":"半山晴","epigraph":"山绿了一半，日子好了一半。路还长，但方向对了。","paras":["第五年开春，你站在村委会的台阶上往下看。河比五年前清了些，坡上有了新绿；可村小卖部门口，还是坐着几个晒太阳的老人，年轻人只在节假日回来。","你保住了底线，却没有把两本账都算圆。老支书没说什么，只把那本记着五个决定的旧账本推到你面前：你看，哪一页都还有余地。","离任前，你把没做完的事写进交接册：湿地二期、护林队扩编、村小的自然课。下一页，留给下一个人。"],"coda":"答卷没写完，但笔没有停。"},"fail_eco":{"key":"fail_eco","grade":"不及格","seal":"失衡","title":"透支的山河","epigraph":"山把账记下了。","paras":["第五年夏天，一场并不算大的雨，又把进村的路冲断了。你站在泥里，想起这五年里每一次「再等等」——等矿场整改完，等速生林成材，等旅游分红。","村账上也许还有些钱，可水是浑的，山是秃的，愿意上山的人越来越少。来拍照的人走了，来喝水的人没有。","老支书把安全帽从墙上取下来，递给你。他说，山不催人，可山记得。"],"coda":"先欠下的，迟早要还。"},"fail_live":{"key":"fail_live","grade":"不及格","seal":"失衡","title":"留不住人的青山","epigraph":"山还在，人走了。","paras":["第五年秋天，村里的户籍人口比五年前少了四成。山还在，林子也还在，可村小只剩三个学生，小卖部关了门，阿禾的民宿也挂上了转让的牌子。","你把山守得很干净，干净得有些安静。老支书说，人也是山的一部分。山里的路，总得有人走。","你站在空荡荡的村委会门口，听见风从新栽的树苗间穿过去。那声音很轻，像一句没说完的话。"],"coda":"人走了，青山也孤单。"}},"policies":[{"tag":"系统治理","title":"山水林田湖草沙一体化保护修复","text":"山、水、林、田、湖、草、沙，本是一本账。矿坑复绿、坡地梯田、退田还河，拆开看是三件事，合起来是一个系统的自我修复。"},{"tag":"生态补偿","title":"生态保护补偿：公益岗位与横向补偿","text":"上游护水，下游付钱；村里设公益岗位，让护林员有工资。断面水质达标，补偿款到账。补偿不是施舍，是上下游共同买的一份长期保险。"},{"tag":"国家公园","title":"国家公园入口社区与特许经营","text":"不是把村子圈起来，而是把入口社区、预约限流、自然教育、特许经营串起来。保护得越好，访客越愿意来，也越懂得轻一点。"},{"tag":"双碳","title":"碳达峰碳中和与林业碳票","text":"林子把碳存进木头和土里，碳票把这份慢收益变成一笔可交易的资产。一个村的量不大，但账要一笔一笔算。"},{"tag":"绿色生活","title":"绿色生活方式与低碳村规","text":"垃圾分类、公交进山、光盘行动、自然教育，都是同一件事的日常写法：把保护从项目变成习惯。一个人少用一个塑料袋，一座山就少一分负担。"},{"tag":"价值实现","title":"生态产品价值实现与两山合作社","text":"护林、碳汇、民宿、绿色积分装进一个盘子，村民入股、按股分红。生态不是只花钱的盆景，它也能长出自己的账本。"}],"ui":{"start":"开始这五年","continue":"继续","next":"下一年","toEnding":"交卷","restart":"重走这五年","copy":"复制我的答卷","copied":"答卷已复制","backTitle":"回到封面","policyTitle":"这五年背后的中国方案","policyHint":"点开看机制，不看口号。","timelineTitle":"五个决定","statsTitle":"五年的账","scoreLabel":"五年的账","debtLine":"村账上还压着 {money} 万欠款。青山是资产，可债主不看山。","surplusLine":"村账上还留着 {money} 万。不多，够下一任开个头。","mutualLine":"五次决定里，你有 {n} 次把人和山放在了同一张桌上。","helpTitle":"怎么玩","close":"知道了","keyboard":"键盘 1 / 2 / 3 选择，Enter 继续","restartConfirm":"这五年会重新开始，当前的选择不会保留。","seasonNames":{"spring":"春","summer":"夏","autumn":"秋","winter":"冬","final":"春"},"effectLabels":{"eco":"生态","live":"民生","money":"村账"},"oldDebt":"旧账","oldDebtHint":"几年前的决定，今天有了回音。","crisisLabel":"天灾","choiceLabel":"你的决定","resultLabel":"结果","scoreNote":"两本账，一起看","mutualShort":"共生选择","gradeLabel":"答卷评定","mutualLabel":"共生选择","excellentNote":"这不是最富裕的一种走法。这是最稳的一种：没有把债留给下一任。","goodDebtNote":"两本账都过了 70，村账还欠着 {money} 万。青山是资产，可债主不看山。","goodNote":"两本账都过了 70。下一步，是把「达标」变成「长久」。","partialEcoNote":"山绿了，人还没完全回来。下一程，要把「绿」变成饭碗。","partialLiveNote":"日子暖了，山还没缓过来。下一程，要把「富」变成长久。","partialNote":"两本账都差一口气。方向对了，火候未到。","failNote":"任一账跌破 50，这五年就没有交卷。","dueTitle":"旧账先到","dueHint":"几年前的决定，今天有了回音。","laterTitle":"记在账上","immediateTitle":"这一笔","policyChip":"政策落点","turnHint":"点击即落笔，不能撤回。按 1 / 2 / 3 也可以。","optionCost":"代价","crisisCheck":"你的山，替你挡了多少？","endingHint":"这一页不是终点，是下一任接着写的地方。","copyFail":"复制失败了，可以手动选中这段文字。","restartAction":"重开这一局","restartCancel":"再想想","flatLine":"村账刚好持平。没有余钱，也没有欠账。"}}</script>
+<script>
+(function () {
+  'use strict';
+
+  let data;
+  try {
+    data = JSON.parse(document.getElementById('game-data').textContent);
+  } catch (err) {
+    document.getElementById('view').innerHTML =
+      '<section class="screen rules-screen"><h2>请打开已构建的《青山答卷.html》</h2><p class="sub" style="margin-top:12px">当前文件还没有注入游戏数据。先运行 <code>node build.mjs</code>，再打开生成的《青山答卷.html》。</p></section>';
+    return;
+  }
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var view = $('#view');
+  var hud = $('#hud');
+  var modal = $('#modal');
+  var modalTitle = $('#modalTitle');
+  var modalBody = $('#modalBody');
+  var toastEl = $('#toast');
+  var statAnnounce = $('#statAnnounce');
+  var yearPill = $('#yearPill');
+  var restartTop = $('#restartTop');
+
+  var UI = data.ui;
+  var START = data.start;
+  var TH = data.thresholds;
+  var state = {
+    screen: 'title',
+    frame: 0,
+    turnIndex: 0,
+    stats: { eco: START.eco, live: START.live, money: START.money },
+    due: [],
+    history: [],
+    crisis: null,
+    lastDue: [],
+    lastOption: null,
+    lastTurn: null,
+    endingKey: null,
+    started: false,
+    hudPrev: null,
+    lastFocus: null,
+    toastTimer: null
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function add(a, b) { return a + (b || 0); }
+  function plus(n) { return n > 0 ? '+' + n : String(n); }
+  function money(n) { return (n > 0 ? '+' : '') + n + ' 万'; }
+  function icon(name, cls) {
+    return '<svg class="icon ' + (cls || '') + '" aria-hidden="true"><use href="#icon-' + name + '"></use></svg>';
+  }
+  function effectChips(eff, small) {
+    var keys = ['eco', 'live', 'money'];
+    var labels = UI.effectLabels;
+    var out = [];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var v = eff && eff[k];
+      if (!v) continue;
+      var cls = k + (v < 0 ? ' neg' : '');
+      var txt = k === 'money' ? money(v) : plus(v);
+      out.push('<span class="chip ' + cls + '">' + labels[k] + ' ' + txt + '</span>');
+    }
+    return out.join('');
+  }
+  function effectText(eff) {
+    var keys = ['eco', 'live', 'money'];
+    var labels = UI.effectLabels;
+    return keys.filter(function (k) { return eff && eff[k]; }).map(function (k) {
+      return labels[k] + ' ' + (k === 'money' ? money(eff[k]) : plus(eff[k]));
+    }).join('，') || '没有变化';
+  }
+  function seasonOf(turn) { return UI.seasonNames[turn.seasonKey] || turn.season; }
+  function laterYear(n) {
+    var t = data.turns[n - 1];
+    return t ? t.year : '第 ' + n + ' 年';
+  }
+  function mutualCount() {
+    var n = 0;
+    for (var i = 0; i < state.history.length; i++) {
+      var h = state.history[i];
+      var t = data.turns[h.turn - 1];
+      var o = null;
+      for (var j = 0; j < t.options.length; j++) if (t.options[j].id === h.optionId) o = t.options[j];
+      if (o && o.mutual) n++;
+    }
+    return n;
+  }
+  function optionOf(h) {
+    var t = data.turns[h.turn - 1];
+    for (var j = 0; j < t.options.length; j++) if (t.options[j].id === h.optionId) return t.options[j];
+    return null;
+  }
+  function applyEffects(eff) {
+    if (!eff) return;
+    state.stats.eco = clamp(state.stats.eco + (eff.eco || 0), 0, 100);
+    state.stats.live = clamp(state.stats.live + (eff.live || 0), 0, 100);
+    state.stats.money += (eff.money || 0);
+  }
+  function reset() {
+    state.stats = { eco: START.eco, live: START.live, money: START.money };
+    state.due = [];
+    state.history = [];
+    state.crisis = null;
+    state.lastDue = [];
+    state.lastOption = null;
+    state.lastTurn = null;
+    state.endingKey = null;
+    state.turnIndex = 0;
+    state.frame = 0;
+    state.hudPrev = null;
+    state.started = false;
+  }
+
+  /* ---------- flow ---------- */
+  function goTitle() {
+    reset();
+    state.screen = 'title';
+    render();
+  }
+  function startOpening() {
+    reset();
+    state.frame = 0;
+    state.screen = 'opening';
+    render();
+  }
+  function nextOpening() {
+    if (state.frame < data.opening.length - 1) {
+      state.frame++;
+      render();
+    } else {
+      state.screen = 'rules';
+      render();
+    }
+  }
+  function startRules() {
+    state.screen = 'rules';
+    render();
+  }
+  function startGame() {
+    reset();
+    state.started = true;
+    state.turnIndex = 0;
+    beginTurn();
+  }
+  function beginTurn() {
+    var turn = data.turns[state.turnIndex];
+    state.lastDue = state.due.filter(function (d) { return d.turn === turn.n; });
+    if (state.lastDue.length) {
+      for (var i = 0; i < state.lastDue.length; i++) applyEffects(state.lastDue[i].effects);
+      state.due = state.due.filter(function (d) { return d.turn !== turn.n; });
+    }
+    if (state.turnIndex === 2 && !state.crisis) {
+      var level = data.crisis.levels.filter(function (l) { return state.stats.eco >= l.min; })[0];
+      state.crisis = level;
+      applyEffects(level.effects);
+      state.screen = 'crisis';
+    } else {
+      state.screen = 'turn';
+    }
+    render();
+  }
+  function choose(index) {
+    if (state.screen !== 'turn') return;
+    var turn = data.turns[state.turnIndex];
+    var option = turn.options[index];
+    if (!option) return;
+    state.lastTurn = turn;
+    state.lastOption = option;
+    applyEffects(option.effects);
+    if (option.later) {
+      state.due.push({
+        turn: option.later.turn,
+        effects: option.later.effects,
+        note: option.later.note,
+        fromTurn: turn.n,
+        fromTitle: option.title
+      });
+    }
+    state.history.push({
+      turn: turn.n,
+      year: turn.year,
+      season: seasonOf(turn),
+      chapter: turn.title,
+      optionId: option.id,
+      optionTitle: option.title,
+      tag: option.tag,
+      resultTitle: option.resultTitle,
+      effects: option.effects,
+      stats: { eco: state.stats.eco, live: state.stats.live, money: state.stats.money }
+    });
+    state.screen = 'feedback';
+    render();
+  }
+  function nextAfterFeedback() {
+    if (state.turnIndex >= data.turns.length - 1) { finish(); return; }
+    state.turnIndex++;
+    beginTurn();
+  }
+  function afterCrisis() {
+    state.lastDue = [];
+    state.screen = 'turn';
+    render();
+  }
+  function finish() {
+    var s = state.stats;
+    var key;
+    if (s.eco < TH.fail || s.live < TH.fail) {
+      if (s.eco < TH.fail && s.live < TH.fail) key = s.eco <= s.live ? 'fail_eco' : 'fail_live';
+      else key = s.eco < s.live ? 'fail_eco' : 'fail_live';
+    } else if (s.eco >= TH.excellent && s.live >= TH.win && s.money >= TH.excellentMoney && mutualCount() >= TH.excellentMutual) {
+      key = 'excellent';
+    } else if (s.eco >= TH.win && s.live >= TH.win) {
+      key = 'good';
+    } else {
+      key = 'partial';
+    }
+    state.endingKey = key;
+    state.screen = 'ending';
+    render();
+  }
+  function endingNote(key) {
+    var s = state.stats;
+    if (key === 'excellent') return UI.excellentNote;
+    if (key === 'good') {
+      if (s.money < 0) return UI.goodDebtNote.replace('{money}', Math.abs(s.money));
+      if (s.money === 0) return UI.flatLine;
+      return UI.goodNote;
+    }
+    if (key === 'partial') {
+      if (s.eco >= 75 && s.live < 70) return UI.partialEcoNote;
+      if (s.live >= 75 && s.eco < 70) return UI.partialLiveNote;
+      return UI.partialNote;
+    }
+    return UI.failNote;
+  }
+  function usedPolicyIndexes() {
+    var set = {};
+    for (var i = 0; i < state.history.length; i++) {
+      var o = optionOf(state.history[i]);
+      if (o && o.policyIndex != null) set[o.policyIndex] = true;
+    }
+    return set;
+  }
+
+  /* ---------- renderers ---------- */
+  function ledeHTML(s) {
+    return esc(s).replace(/五个决定/g, '<span class="nowrap">五个决定</span>');
+  }
+
+  function renderTitle() {
+    return '' +
+      '<section class="screen title-screen">' +
+        '<div class="title-grid">' +
+          '<div class="title-main">' +
+            '<p class="eyebrow"><span class="rule"></span>生态文明 · 互动叙事</p>' +
+            '<h1><span class="h1-moss">青山</span>答卷</h1>' +
+            '<p class="subtitle">一座山与一村人的五年</p>' +
+            '<p class="title-lede">' + ledeHTML(data.meta.oneLiner) + '</p>' +
+            '<div class="title-meta"><span>' + esc(data.meta.duration) + '</span><span>单局体验</span><span>无需注册</span></div>' +
+            '<div class="title-actions">' +
+              '<button class="btn primary" data-action="opening">开始这五年 <span class="arrow">→</span></button>' +
+              '<button class="btn" data-action="rules">先看怎么玩</button>' +
+            '</div>' +
+            '<p class="fineprint">一个关于取舍的故事。没有标准答案，只有你愿意承担的后果。</p>' +
+          '</div>' +
+          '<aside class="dossier" aria-label="驻村档案">' +
+            '<div class="dossier-head"><span>青溪村 · 驻村档案</span><span>No. 005</span></div>' +
+            '<div class="dossier-body">' +
+              '<div class="vertical-title">五年</div>' +
+              '<div class="dossier-lines">' +
+                '<p><span>身份</span>驻村第一书记 林小满</p>' +
+                '<p><span>任务</span>生态与民生，双账到 70</p>' +
+                '<p><span>期限</span>五个春天</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="seal-small">答卷</div>' +
+            '<div class="dossier-foot">云岭县 · 青溪村</div>' +
+          '</aside>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderOpening() {
+    var f = data.opening[state.frame];
+    var isLast = state.frame === data.opening.length - 1;
+    var lines = f.lines.map(function (line, i) {
+      return '<p class="opening-line" style="--i:' + i + '">' + esc(line) + '</p>';
+    }).join('');
+    var quote = f.quote ? '<blockquote>“' + esc(f.quote) + '”' + (f.speaker ? '<cite>—— ' + esc(f.speaker) + '</cite>' : '') + '</blockquote>' : '';
+    var dots = data.opening.map(function (_, i) {
+      return '<i class="' + (i === state.frame ? 'is-on' : '') + '"></i>';
+    }).join('');
+    return '' +
+      '<section class="screen opening-screen">' +
+        '<div class="opening-card">' +
+          '<button class="skip" data-action="skip-opening">跳过开场</button>' +
+          '<p class="eyebrow"><span class="rule"></span>' + esc(f.eyebrow) + '</p>' +
+          '<div class="opening-lines">' + lines + '</div>' +
+          quote +
+          (f.small ? '<p class="small">' + esc(f.small) + '</p>' : '') +
+          '<div class="opening-actions"><button class="btn primary" data-action="opening-next">' + esc(f.button || '继续') + ' <span class="arrow">→</span></button></div>' +
+          '<div class="opening-progress" aria-label="开场 ' + (state.frame + 1) + ' / ' + data.opening.length + '">' + dots + '<span>' + (state.frame + 1) + ' / ' + data.opening.length + '</span></div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderRules() {
+    var items = data.rules.items.map(function (it, i) {
+      return '' +
+        '<article class="rule-card">' +
+          '<div class="rule-icon">' + icon(it.icon) + '</div>' +
+          '<div><div class="rule-num">0' + (i + 1) + '</div><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p></div>' +
+        '</article>';
+    }).join('');
+    return '' +
+      '<section class="screen rules-screen">' +
+        '<div class="section-head"><p class="eyebrow"><span class="rule"></span>' + esc(data.rules.eyebrow) + '</p><h2>' + esc(data.rules.title) + '</h2><p class="sub">你有五年，五个决定。每一次都要从别处拿走一点什么。</p></div>' +
+        '<div class="rules-grid">' + items + '</div>' +
+        '<p class="rules-foot">' + esc(data.rules.foot) + '</p>' +
+        '<div class="center"><button class="btn primary" data-action="start">' + esc(data.rules.button) + ' <span class="arrow">→</span></button></div>' +
+      '</section>';
+  }
+
+  function dueBlock(list) {
+    if (!list || !list.length) return '';
+    var items = list.map(function (d) {
+      return '<div class="due-item"><p>' + esc(d.note) + '</p><div class="due-from">' + esc(laterYear(d.fromTurn)) + '的决定：' + esc(d.fromTitle) + '</div><div class="chips">' + effectChips(d.effects) + '</div></div>';
+    }).join('');
+    return '<div class="due-block"><div class="due-title">' + icon('clock') + esc(UI.dueTitle) + ' <small>' + esc(UI.dueHint) + '</small></div>' + items + '</div>';
+  }
+
+  function dueStrip(list) {
+    if (!list || !list.length) return '';
+    var items = list.map(function (d) {
+      return '<div class="due-strip">' +
+        '<span class="due-strip-label">' + icon('clock') + esc(UI.dueTitle) + '</span>' +
+        '<span class="due-strip-text">' + esc(d.note) + '<small>' + esc(laterYear(d.fromTurn)) + '的决定：' + esc(d.fromTitle) + '</small></span>' +
+        '<span class="due-strip-chips">' + effectChips(d.effects) + '</span>' +
+      '</div>';
+    }).join('');
+    return '<div class="due-strips">' + items + '</div>';
+  }
+
+  function optionCard(o, i) {
+    var later = '';
+    if (o.later) {
+      later = '<span class="option-later">' +
+        '<span class="later-label">' + icon('clock') + '远期 · ' + esc(laterYear(o.later.turn)) + '</span>' +
+        '<span class="later-note">' + esc(o.later.note) + '</span>' +
+        '<span class="option-effects">' + effectChips(o.later.effects) + '</span>' +
+      '</span>';
+    }
+    return '' +
+      '<button class="option-card" style="--i:' + i + '" data-action="choose" data-index="' + i + '">' +
+        '<span class="option-top"><span class="option-key">' + esc(o.id) + '</span><span class="option-tag">' + esc(o.tag) + '</span></span>' +
+        '<span class="option-title">' + esc(o.title) + '</span>' +
+        '<span class="option-desc">' + esc(o.desc) + '</span>' +
+        '<span class="option-cost">' + esc(UI.optionCost) + ' · <b>' + esc(o.cost) + '</b></span>' +
+        '<span class="option-effects">' + effectChips(o.effects) + '</span>' +
+        later +
+      '</button>';
+  }
+
+  function renderTurn() {
+    var t = data.turns[state.turnIndex];
+    return '' +
+      '<section class="screen turn-screen">' +
+        '<div class="chapter">' +
+          '<p class="eyebrow">' + esc(t.year) + ' · ' + esc(seasonOf(t)) + '<span class="slash">/</span>第 ' + t.n + ' / 5 个决定</p>' +
+          '<h2 tabindex="-1">' + esc(t.title) + '</h2>' +
+          '<p class="body">' + esc(t.body) + '</p>' +
+          '<p class="aside">' + esc(t.aside) + '</p>' +
+        '</div>' +
+        dueStrip(state.lastDue) +
+        '<div class="options-head"><h3>你怎么定？</h3><span>三个选项，一次落笔</span></div>' +
+        '<div class="options">' + t.options.map(optionCard).join('') + '</div>' +
+        '<p class="turn-hint"><span class="keycap">1</span><span class="keycap">2</span><span class="keycap">3</span>' + esc(UI.turnHint) + '</p>' +
+      '</section>';
+  }
+
+  function renderFeedback() {
+    var t = state.lastTurn;
+    var o = state.lastOption;
+    var s = state.stats;
+    var later = '';
+    if (o.later) {
+      later = '<div class="ledger-row later"><div class="ledger-label">' + esc(UI.laterTitle) + '</div><div class="ledger-body"><p class="later-note">' + esc(laterYear(o.later.turn)) + ' · ' + esc(o.later.note) + '</p><div class="chips">' + effectChips(o.later.effects) + '</div></div></div>';
+    }
+    var policy = o.policyIndex != null
+      ? '<button class="policy-chip" data-action="policy" data-policy="' + o.policyIndex + '">' + icon('book') + esc(UI.policyChip) + ' · ' + esc(data.policies[o.policyIndex].tag) + ' <span>↗</span></button>'
+      : '';
+    return '' +
+      '<section class="screen feedback-screen">' +
+        '<p class="eyebrow">' + esc(t.year) + ' · ' + esc(seasonOf(t)) + '<span class="slash">/</span>' + esc(UI.resultLabel) + '</p>' +
+        '<h2 tabindex="-1">' + esc(o.resultTitle) + '</h2>' +
+        '<blockquote class="scene-quote">' + esc(o.feedback) + '</blockquote>' +
+        '<div class="ledger">' +
+          '<div class="ledger-row"><div class="ledger-label">' + esc(UI.immediateTitle) + '</div><div class="ledger-body"><div class="chips">' + effectChips(o.effects) + '</div></div></div>' +
+          later +
+        '</div>' +
+        '<div class="now-line"><span>现在</span><b>生态 ' + s.eco + '</b><b>民生 ' + s.live + '</b><b>村账 ' + s.money + ' 万</b></div>' +
+        policy +
+        '<div class="feedback-actions"><button class="btn primary" data-action="next">' + (state.turnIndex >= data.turns.length - 1 ? esc(UI.toEnding) : esc(UI.next)) + ' <span class="arrow">→</span></button></div>' +
+      '</section>';
+  }
+
+  function renderCrisis() {
+    var c = data.crisis;
+    var lv = state.crisis;
+    return '' +
+      '<section class="screen crisis-screen">' +
+        '<p class="eyebrow">' + esc(c.eyebrow) + '<span class="slash">/</span>' + esc(UI.crisisLabel) + '</p>' +
+        '<h2 tabindex="-1">' + esc(c.title) + '</h2>' +
+        '<p class="body">' + esc(c.body) + '</p>' +
+        dueBlock(state.lastDue) +
+        '<div class="storm-card ' + esc(lv.tone) + '">' +
+          '<p class="storm-check">' + esc(UI.crisisCheck) + '</p>' +
+          '<h3>' + esc(lv.name) + '</h3>' +
+          '<p>' + esc(lv.detail) + '</p>' +
+          '<blockquote>' + esc(lv.line) + '</blockquote>' +
+          '<div class="chips">' + effectChips(lv.effects) + '</div>' +
+        '</div>' +
+        '<button class="btn primary" data-action="after-crisis">' + esc(c.button) + ' <span class="arrow">→</span></button>' +
+      '</section>';
+  }
+
+  function renderEnding() {
+    var e = data.endings[state.endingKey];
+    var s = state.stats;
+    var n = mutualCount();
+    var paras = e.paras.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var note = endingNote(state.endingKey);
+    var moneyLine = s.money < 0
+      ? UI.debtLine.replace('{money}', Math.abs(s.money))
+      : (s.money === 0 ? UI.flatLine : UI.surplusLine.replace('{money}', s.money));
+    var used = usedPolicyIndexes();
+    var usedCount = Object.keys(used).length;
+
+    var tlRows = [];
+    for (var i = 0; i < state.history.length; i++) {
+      var h = state.history[i];
+      tlRows.push('<div class="tl-row"><div class="tl-year">' + esc(h.year) + ' · ' + esc(h.season) + '</div><div class="tl-main"><strong>' + esc(h.resultTitle) + '</strong><div class="tl-option">' + esc(h.optionTitle) + ' · ' + esc(h.tag) + '</div><div class="chips">' + effectChips(h.effects) + '</div></div></div>');
+      if (i === 1 && state.crisis) {
+        tlRows.push('<div class="tl-row crisis"><div class="tl-year">第三年 · 秋</div><div class="tl-main"><strong>' + esc(state.crisis.name) + '</strong><div class="tl-option">一场秋汛 · ' + esc(effectText(state.crisis.effects)) + '</div></div></div>');
+      }
+    }
+
+    var policies = data.policies.map(function (p, idx) {
+      var isUsed = !!used[idx];
+      return '<button class="policy-card' + (isUsed ? ' is-used' : '') + '" data-action="policy" data-policy="' + idx + '">' +
+        (isUsed ? '<span class="used-mark">本局用到</span>' : '') +
+        '<span class="policy-tag">' + esc(p.tag) + '</span>' +
+        '<span class="policy-title">' + esc(p.title) + '</span>' +
+        '<span class="policy-text">' + esc(p.text) + '</span>' +
+      '</button>';
+    }).join('');
+
+    return '' +
+      '<section class="screen ending-screen">' +
+        '<div class="ending-head">' +
+          '<div class="stamp ' + esc(state.endingKey) + '"><span class="stamp-word">' + esc(e.seal) + '</span><span class="stamp-grade">' + esc(e.grade) + '</span></div>' +
+          '<div class="ending-title-wrap"><p class="eyebrow">' + esc(UI.gradeLabel) + ' · ' + esc(e.grade) + '</p><h2 tabindex="-1">' + esc(e.title) + '</h2><p class="epigraph">' + esc(e.epigraph) + '</p></div>' +
+        '</div>' +
+        '<div class="ending-grid">' +
+          '<div class="ending-story">' + paras +
+            '<p class="ending-note">' + esc(note) + '</p>' +
+            '<p class="coda">' + esc(e.coda) + '</p>' +
+          '</div>' +
+          '<aside class="report" aria-label="五年的账">' +
+            '<p class="report-title">' + esc(UI.statsTitle) + '</p>' +
+            '<div class="report-row"><div class="report-line"><span class="report-label">生态</span><strong>' + s.eco + '</strong><span class="report-unit">/ 100</span></div><div class="report-bar eco"><i style="width:' + s.eco + '%"></i><b class="tick"></b></div></div>' +
+            '<div class="report-row"><div class="report-line"><span class="report-label">民生</span><strong>' + s.live + '</strong><span class="report-unit">/ 100</span></div><div class="report-bar live"><i style="width:' + s.live + '%"></i><b class="tick"></b></div></div>' +
+            '<div class="report-row money' + (s.money < 0 ? ' is-debt' : '') + '"><div class="report-line"><span class="report-label">村账</span><strong>' + (s.money > 0 ? '+' : '') + s.money + '</strong><span class="report-unit">万</span></div></div>' +
+            '<div class="report-mutual"><span>' + esc(UI.mutualLabel) + '</span><strong>' + n + ' / 5</strong></div>' +
+            '<p class="report-line-note ' + (s.money < 0 ? 'debt' : '') + '">' + esc(moneyLine) + '</p>' +
+            '<div class="report-grade-line"><span>双账目标 70</span><b>' + esc(e.grade) + '</b></div>' +
+          '</aside>' +
+        '</div>' +
+        '<div class="timeline"><div class="section-title"><h3>' + esc(UI.timelineTitle) + '</h3><span>五个决定，一次秋汛</span></div><div class="tl">' + tlRows.join('') + '</div></div>' +
+        '<div class="policies"><div class="section-title"><h3>' + esc(UI.policyTitle) + '</h3><span>' + esc(UI.policyHint) + ' · 本局用到 ' + usedCount + ' 个</span></div><div class="policy-grid">' + policies + '</div></div>' +
+        '<div class="ending-actions">' +
+          '<button class="btn primary" data-action="restart-run">' + esc(UI.restart) + ' <span class="arrow">→</span></button>' +
+          '<button class="btn" data-action="copy">' + esc(UI.copy) + '</button>' +
+          '<span class="spacer"></span>' +
+          '<button class="btn text" data-action="home">' + esc(UI.backTitle) + '</button>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function render() {
+    document.body.dataset.screen = state.screen;
+    document.body.classList.toggle('is-storm', state.screen === 'crisis');
+    document.body.classList.toggle('is-ending', state.screen === 'ending');
+    var inGame = ['turn', 'feedback', 'crisis'].indexOf(state.screen) >= 0;
+    hud.hidden = !inGame;
+    restartTop.hidden = !inGame;
+    yearPill.hidden = !inGame;
+    if (inGame) {
+      var t = state.screen === 'feedback' ? state.lastTurn : data.turns[state.turnIndex];
+      yearPill.textContent = t ? (t.year + ' · ' + seasonOf(t)) : '';
+    }
+    renderHUD();
+    var html = '';
+    switch (state.screen) {
+      case 'title': html = renderTitle(); break;
+      case 'opening': html = renderOpening(); break;
+      case 'rules': html = renderRules(); break;
+      case 'turn': html = renderTurn(); break;
+      case 'feedback': html = renderFeedback(); break;
+      case 'crisis': html = renderCrisis(); break;
+      case 'ending': html = renderEnding(); break;
+    }
+    view.innerHTML = html;
+    view.classList.remove('view-enter');
+    void view.offsetWidth;
+    view.classList.add('view-enter');
+    window.scrollTo(0, 0);
+    if (modal.hidden) focusView();
+  }
+
+  function focusView() {
+    var target = view.querySelector('h1, h2, .opening-actions .btn, .title-actions .btn');
+    if (target) {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+    }
+  }
+
+  function renderHUD() {
+    if (hud.hidden) { state.hudPrev = null; return; }
+    var s = state.stats;
+    var prev = state.hudPrev;
+    $('#ecoValue').textContent = s.eco;
+    $('#liveValue').textContent = s.live;
+    $('#moneyValue').textContent = s.money + ' 万';
+    $('#ecoBar').style.width = s.eco + '%';
+    $('#liveBar').style.width = s.live + '%';
+    $('#ecoBar').style.background = s.eco < TH.fail ? 'var(--clay)' : 'var(--river)';
+    $('#liveBar').style.background = s.live < TH.fail ? 'var(--clay)' : 'var(--moss)';
+    $('#statEco').classList.toggle('is-low', s.eco < TH.fail);
+    $('#statLive').classList.toggle('is-low', s.live < TH.fail);
+    $('#statMoney').classList.toggle('is-debt', s.money < 0);
+    $('#moneyFoot').textContent = s.money < 0 ? '欠款' : '可支配';
+    if (prev) {
+      ['eco', 'live', 'money'].forEach(function (k) {
+        if (prev[k] !== s[k]) {
+          var el = $('#stat' + k.charAt(0).toUpperCase() + k.slice(1));
+          el.classList.remove('is-changed');
+          void el.offsetWidth;
+          el.classList.add('is-changed');
+        }
+      });
+      if (prev.eco !== s.eco || prev.live !== s.live || prev.money !== s.money) {
+        statAnnounce.textContent = '生态 ' + s.eco + '，民生 ' + s.live + '，村账 ' + s.money + ' 万';
+      }
+    }
+    state.hudPrev = { eco: s.eco, live: s.live, money: s.money };
+  }
+
+  /* ---------- modal / toast ---------- */
+  function openModal(title, body, policyIndex) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = body;
+    state.lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    var close = $('.modal-close', modal);
+    if (close) try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); }
+    if (policyIndex != null) {
+      var card = modalBody.querySelector('[data-pcard="' + policyIndex + '"]');
+      if (card) {
+        card.classList.add('is-used');
+        setTimeout(function () { card.scrollIntoView({ block: 'nearest' }); }, 40);
+      }
+    }
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (state.lastFocus && state.lastFocus.focus) {
+      try { state.lastFocus.focus({ preventScroll: true }); } catch (e) { state.lastFocus.focus(); }
+    }
+  }
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2400);
+  }
+  function rulesModalBody() {
+    var items = data.rules.items.map(function (it, i) {
+      return '<article class="rule-card"><div class="rule-icon">' + icon(it.icon) + '</div><div><div class="rule-num">0' + (i + 1) + '</div><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p></div></article>';
+    }).join('');
+    return '<div class="rules-grid">' + items + '</div><p class="modal-note">' + esc(data.rules.foot) + '</p><p class="modal-note">' + esc(UI.keyboard) + '</p>';
+  }
+  function policiesModalBody(focusIndex) {
+    var cards = data.policies.map(function (p, i) {
+      return '<article class="policy-card' + (i === focusIndex ? ' is-used' : '') + '" data-pcard="' + i + '"><span class="policy-tag">' + esc(p.tag) + '</span><h4>' + esc(p.title) + '</h4><p>' + esc(p.text) + '</p></article>';
+    }).join('');
+    return '<div class="policy-grid">' + cards + '</div><p class="modal-note">政策机制取材于公开实践；青溪村与所有人物为虚构，数值为玩法抽象。</p>';
+  }
+  function openHelp() { openModal(UI.helpTitle, rulesModalBody()); }
+  function openPolicies(index) { openModal(UI.policyTitle, policiesModalBody(index), index); }
+  function openRestart() {
+    openModal('重开这一局？',
+      '<p class="modal-note" style="margin-top:0">' + esc(UI.restartConfirm) + '</p>' +
+      '<div class="modal-actions"><button class="btn" data-action="close-modal">' + esc(UI.restartCancel) + '</button><button class="btn primary" data-action="confirm-restart">' + esc(UI.restartAction) + '</button></div>');
+  }
+  function openHome() {
+    openModal('回到封面？',
+      '<p class="modal-note" style="margin-top:0">当前这五年的进度会丢失。已经交卷的话，可以重新开始。</p>' +
+      '<div class="modal-actions"><button class="btn" data-action="close-modal">再想想</button><button class="btn primary" data-action="confirm-home">回到封面</button></div>');
+  }
+
+  /* ---------- copy ---------- */
+  function buildCopyText() {
+    var e = data.endings[state.endingKey];
+    var s = state.stats;
+    var n = mutualCount();
+    var lines = [];
+    lines.push('《青山答卷》· 我的五年');
+    lines.push('评定：' + e.grade + ' · ' + e.title);
+    lines.push('生态 ' + s.eco + ' / 民生 ' + s.live + ' / 村账 ' + (s.money > 0 ? '+' : '') + s.money + ' 万 / 共生选择 ' + n + '/5');
+    lines.push('');
+    lines.push('五个决定：');
+    for (var i = 0; i < state.history.length; i++) {
+      var h = state.history[i];
+      lines.push((i + 1) + '. ' + h.year + '·' + h.season + ' ' + h.chapter + ' → ' + h.optionTitle + '（' + h.tag + '）');
+    }
+    lines.push('');
+    lines.push(e.epigraph);
+    lines.push('—— 青山答卷 · 一座山与一村人的五年');
+    return lines.join('\n');
+  }
+  function copyAnswer() {
+    var text = buildCopyText();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      showToast(ok ? UI.copied : UI.copyFail);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(UI.copied); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- events ---------- */
+  function handleHome() {
+    if (state.screen === 'title') return;
+    if (state.screen === 'ending') { goTitle(); return; }
+    if (state.started) { openHome(); } else { goTitle(); }
+  }
+
+  view.addEventListener('click', function (ev) {
+    if (!(ev.target instanceof Element)) return;
+    var el = ev.target.closest('[data-action]');
+    if (!el) return;
+    var action = el.getAttribute('data-action');
+    if (action === 'opening') { startOpening(); return; }
+    if (action === 'opening-next') { nextOpening(); return; }
+    if (action === 'skip-opening') { startRules(); return; }
+    if (action === 'rules') { startRules(); return; }
+    if (action === 'start') { startGame(); return; }
+    if (action === 'choose') { choose(Number(el.getAttribute('data-index'))); return; }
+    if (action === 'next') { nextAfterFeedback(); return; }
+    if (action === 'after-crisis') { afterCrisis(); return; }
+    if (action === 'policy') { openPolicies(Number(el.getAttribute('data-policy'))); return; }
+    if (action === 'restart-run') { startGame(); return; }
+    if (action === 'copy') { copyAnswer(); return; }
+    if (action === 'home') { handleHome(); return; }
+  });
+
+  document.addEventListener('click', function (ev) {
+    if (!(ev.target instanceof Element)) return;
+    var el = ev.target.closest('[data-action]');
+    if (!el) return;
+    var action = el.getAttribute('data-action');
+    if (action === 'home') { if (!view.contains(el)) handleHome(); return; }
+    if (action === 'help') { openHelp(); return; }
+    if (action === 'restart') { openRestart(); return; }
+    if (action === 'close-modal') { closeModal(); return; }
+    if (action === 'confirm-restart') { closeModal(); startGame(); return; }
+    if (action === 'confirm-home') { closeModal(); goTitle(); return; }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (!modal.hidden) {
+      if (ev.key === 'Escape') { ev.preventDefault(); closeModal(); return; }
+      if (ev.key === 'Tab') {
+        var focusables = $$('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+          .filter(function (n) { return n.offsetParent !== null && !n.disabled; });
+        if (!focusables.length) return;
+        var first = focusables[0], last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    var tag = (ev.target && ev.target.tagName || '').toLowerCase();
+    var isField = tag === 'input' || tag === 'textarea' || tag === 'select';
+    if (isField) return;
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      if (ev.target && ev.target.closest && ev.target.closest('button, a')) return;
+      if (state.screen === 'opening') { ev.preventDefault(); nextOpening(); return; }
+      if (state.screen === 'feedback') { ev.preventDefault(); nextAfterFeedback(); return; }
+      if (state.screen === 'crisis') { ev.preventDefault(); afterCrisis(); return; }
+    }
+    if (state.screen === 'turn' && ['1', '2', '3'].indexOf(ev.key) >= 0) {
+      ev.preventDefault();
+      choose(Number(ev.key) - 1);
+    }
+  });
+
+  // prevent accidental navigation away mid-game is intentionally not implemented;
+  // the prototype is single-file and has no server state.
+
+  if (new URLSearchParams(location.search).has('debug')) {
+    window.__QS__ = { state: state, data: data, startGame: startGame, choose: choose, finish: finish, beginTurn: beginTurn };
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
